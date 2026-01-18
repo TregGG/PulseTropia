@@ -4,7 +4,7 @@ CC  = gcc
 CXXFLAGS = -std=c++17 -O2
 CFLAGS   = -O2
 
-LIBS = -lGL -lX11 -lm
+LIBS = -lGL -lX11 -lm -lSDL2
 
 OBJS = \
 applicationclass.o \

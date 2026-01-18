@@ -29,6 +29,7 @@ bool TerrainClass::Initialize(OpenGLClass* OpenGL, char* setupFilename)
     bool result;
 
 
+
     // Store a pointer to the OpenGL object.
     m_OpenGLPtr = OpenGL;
 
@@ -38,6 +39,7 @@ bool TerrainClass::Initialize(OpenGLClass* OpenGL, char* setupFilename)
     {
         return false;
     }
+
 
     // Initialize the terrain height map with the data from the bitmap file.
     result = LoadBitmapHeightMap(terrainFilename);
@@ -65,6 +67,7 @@ bool TerrainClass::Initialize(OpenGLClass* OpenGL, char* setupFilename)
     // Release the terrain model now that the rendering buffers have been loaded.
     ReleaseTerrainModel();
 
+
     return true;
 }
 
@@ -78,6 +81,12 @@ void TerrainClass::Shutdown()
         delete[] m_heightMap;
         m_heightMap = 0;
     }
+    if (m_BaseHeight)
+    {
+        delete[] m_BaseHeight;
+        m_BaseHeight = nullptr;
+    }
+
     // Release the pointer to the OpenGL object.
     m_OpenGLPtr = 0;
 
@@ -288,6 +297,9 @@ void TerrainClass::BuildTerrainModel()
 
     // Create the 3D terrain model array.
     m_terrainModel = new ModelType[vertexCount];
+    m_BaseHeight = new float[vertexCount];
+
+    
 
     // Initialize the index into the height map array.
     index = 0;
@@ -309,13 +321,15 @@ void TerrainClass::BuildTerrainModel()
 	    m_terrainModel[index].x = m_heightMap[index1].x;
 	    m_terrainModel[index].y = m_heightMap[index1].y;
 	    m_terrainModel[index].z = m_heightMap[index1].z;
+
 	    index++;
 
 	    // Triangle 1 - Upper right.
 	    m_terrainModel[index].x = m_heightMap[index2].x;
 	    m_terrainModel[index].y = m_heightMap[index2].y;
 	    m_terrainModel[index].z = m_heightMap[index2].z;
-	    index++;
+	    
+        index++;
 
 	    // Triangle 1 - Bottom left.
 	    m_terrainModel[index].x = m_heightMap[index3].x;
@@ -342,6 +356,15 @@ void TerrainClass::BuildTerrainModel()
 	    index++;
 	}
     }
+    for (int z = 0; z < m_terrainHeight; z++)
+    {
+        for (int x = 0; x < m_terrainWidth; x++)
+        {
+            int idx = z * m_terrainWidth + x;
+            m_BaseHeight[idx] = m_heightMap[idx].y;
+        }
+    }
+
 
     return;
 }
@@ -522,4 +545,9 @@ void TerrainClass::UpdateVertexBuffer()
     }
 
     m_OpenGLPtr->glUnmapBuffer(GL_ARRAY_BUFFER);
+}
+
+float TerrainClass::GetBaseHeight(int index) 
+{
+    return m_BaseHeight[index];
 }

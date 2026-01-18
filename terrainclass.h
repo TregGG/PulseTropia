@@ -10,6 +10,7 @@
 //////////////
 #include <fstream>
 using namespace std;
+#include <vector>
 
 
 ///////////////////////
@@ -50,6 +51,7 @@ public:
     bool Render();
     void SetHeightAt(int x, int z, float height);
     void UpdateVertexBuffer();
+    float GetBaseHeight(int index);
 
 private:
     bool LoadSetupFile(char*, char*, float&);
@@ -71,6 +73,9 @@ private:
     int m_terrainHeight, m_terrainWidth;
     HeightMapType* m_heightMap;
     ModelType* m_terrainModel;
+    float* m_BaseHeight;
+
+
 };
 
 #endif

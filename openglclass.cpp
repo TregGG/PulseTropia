@@ -2,6 +2,7 @@
 // Filename: openglclass.cpp
 ////////////////////////////////////////////////////////////////////////////////
 #include "openglclass.h"
+#include <iostream>
 
 
 OpenGLClass::OpenGLClass()
@@ -79,7 +80,13 @@ bool OpenGLClass::Initialize(Display* display, Window win, int screenWidth, int 
 
     // Create an orthographic projection matrix for 2D rendering.
     BuildOrthoMatrix(m_orthoMatrix, (float)screenWidth, (float)screenHeight, screenNear, screenDepth);
+    XWindowAttributes gwa;
+    XGetWindowAttributes(m_display, m_hwnd, &gwa);
 
+    glViewport(0, 0, gwa.width, gwa.height);
+
+    // (Optional debug)
+    std::cout << "Viewport set to:"<<gwa.width<< " x "<<gwa.height<<  "\n";
     return true;
 }
 

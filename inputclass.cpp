@@ -78,12 +78,12 @@ void InputClass::KeyDown(int keySymbol)
             m_keyboardState[KEY_Z] = true;
             break;
         }
-        case 65365:
+        case 119:
         {
             m_keyboardState[KEY_PGUP] = true;
             break;
         }
-        case 65366:
+        case 115:
         {
             m_keyboardState[KEY_PGDN] = true;
             break;
@@ -137,12 +137,12 @@ void InputClass::KeyUp(int keySymbol)
             m_keyboardState[KEY_Z] = false;
             break;
         }
-        case 65365:
+        case 119:
         {
             m_keyboardState[KEY_PGUP] = false;
             break;
         }
-        case 65366:
+        case 115:
         {
             m_keyboardState[KEY_PGDN] = false;
             break;
