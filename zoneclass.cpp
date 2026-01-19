@@ -154,7 +154,7 @@ bool ZoneClass::Frame(
 
     const float BASS_SCALE    = 40.0f;
     const float LOWMID_SCALE  = 15.0f;
-    const float HIGHMID_SCALE = 6.0f;
+    const float HIGHMID_SCALE = 8.0f;
     const float HIGH_SCALE    = 2.0f;
 
     for (int z = 0; z < H; z++)
