@@ -152,7 +152,7 @@ bool ZoneClass::Frame(
     int W = m_HeightMapGen->GetWidth();
     int H = m_HeightMapGen->GetHeight();
 
-    const float BASS_SCALE    = 30.0f;
+    const float BASS_SCALE    = 40.0f;
     const float LOWMID_SCALE  = 15.0f;
     const float HIGHMID_SCALE = 6.0f;
     const float HIGH_SCALE    = 2.0f;
@@ -172,32 +172,54 @@ bool ZoneClass::Frame(
 
             float base = m_Terrain->GetBaseHeight(z * W + x);
 
+                        float mountainMask =
+                sinf(nx * 2.0f) *
+                sinf(nz * 2.0f) *
+                falloff;
+
+            float hillMask =
+                sinf(nx * 8.0f) *
+                sinf(nz * 8.0f);
+
+            float detailMask =
+                sinf(nx * 32.0f + nz * 17.0f);
+
+            float rippleMask =
+                sinf(nx * 128.0f);
             float mountain =
                 sbass *
-                sinf(nx * 2.0f + t) *
-                sinf(nz * 2.0f + t) *
                 BASS_SCALE *
-                falloff;
+                mountainMask;
 
             float hills =
                 slowMid *
-                sinf(nx * 8.0f + t) *
-                sinf(nz * 8.0f + t) *
-                LOWMID_SCALE;
+                LOWMID_SCALE *
+                hillMask *
+                sinf(t * 0.5f);          // slow motion only
 
             float detail =
                 shighMid *
-                sinf(nx * 32.0f + t * 2.0f) *
-                HIGHMID_SCALE;
+                HIGHMID_SCALE *
+                detailMask *
+                sinf(t * 2.0f);          // faster
 
             float ripples =
                 shigh *
-                sinf(nx * 128.0f + t * 5.0f) *
-                HIGH_SCALE;
-
-            float finalHeight = base + mountain + hills + detail + ripples;
-
-            finalHeight = std::clamp(finalHeight, base - 40.0f, base + 80.0f);
+                HIGH_SCALE *
+                rippleMask *
+                sinf(t * 6.0f);          // very fast
+            float finalHeight =
+                base +
+                mountain +
+                hills +
+                detail +
+                ripples;
+                    
+            finalHeight = std::clamp(
+                finalHeight,
+                base - 40.0f,
+                base + 80.0f
+            );
             m_Terrain->SetHeightAt(x, z, finalHeight);
         }
     }
