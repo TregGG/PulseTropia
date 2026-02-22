@@ -34,6 +34,9 @@ kiss_fftr.o
 client: $(OBJS)
 	$(CXX) -o client $(OBJS) $(LIBS)
 
+audio_compiler: tools/Audiocompiler/audio_compiler.cpp tools/Audiocompiler/minimp3.h
+	$(CXX) $(CXXFLAGS) -o audio_compiler tools/Audiocompiler/audio_compiler.cpp
+
 # -------- core engine --------
 applicationclass.o: applicationclass.cpp
 	$(CXX) $(CXXFLAGS) -c applicationclass.cpp
@@ -108,4 +111,4 @@ kiss_fftr.o: external/kissfft/kiss_fftr.c
 	$(CC) $(CFLAGS) -c external/kissfft/kiss_fftr.c
 
 clean:
-	rm -f *.o client
+	rm -f *.o audio/*.o client audio_compiler

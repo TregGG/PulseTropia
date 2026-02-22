@@ -1,0 +1,33 @@
+# Build outputs
+/client
+/audio_compiler
+*.o
+**/*.o
+
+# Libraries / executables (just in case)
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+*.out
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# Audio assets (not redistributable)
+data/*.wav
+data/*.mp3
+data/*.ogg
+data/*.flac
+data/*.m4a
+data/*.aac
+data/*.wma
+data/*.aiff
+data/*.aif
+data/*.aifc
+data/*.opus
